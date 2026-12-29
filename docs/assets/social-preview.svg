@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640"
+  width="1280" height="640" role="img" aria-labelledby="sp-title sp-desc">
+  <title id="sp-title">altissimo-firedantic-extras — altissimo-hq/firedantic-extras</title>
+  <desc id="sp-desc">GitHub social preview card for altissimo-hq/firedantic-extras: Production add-ons for Firedantic: batch sync, cursor pagination, and BigQuery schemas</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#d97706" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="emblem-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#1c1917" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="emblem-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <style>
+      .eyebrow { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; fill: #fbbf24; letter-spacing: 0.08em; }
+      .title { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 800; fill: #f8fafc; letter-spacing: -0.02em; }
+      .subtitle { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 400; fill: #cbd5e1; }
+      .tagline { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 500; fill: #94a3b8; }
+      .footer { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 500; fill: #64748b; }
+      .pill { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+      .pill-accent { fill: #451a03; stroke: #f59e0b; stroke-width: 1.5; }
+      .pill-text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #e2e8f0; }
+      .pill-text-accent {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #fde68a;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="url(#bg-grad)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- Subtle frame accent -->
+  <rect x="28" y="28" width="1224" height="584" rx="20"
+    fill="none" stroke="#334155" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Left Content -->
+  <text x="92" y="164" class="eyebrow" style="font-size:18px">ALTISSIMO · OPEN SOURCE PYTHON</text>
+  <text x="92" y="232" class="title" style="font-size:56px">altissimo-firedantic-extras</text>
+  <text x="92" y="282" class="subtitle" style="font-size:27px">Production add-ons for Firedantic: batch sync, cursor</text>
+  <text x="92" y="318" class="subtitle" style="font-size:27px">pagination, and BigQuery schemas</text>
+
+  <!-- Pill Row -->
+  <rect x="92" y="356" width="84" height="42" rx="21" class="pill-accent"/>
+  <text x="134.0" y="383" text-anchor="middle" class="pill-text-accent">PyPI</text>
+  <rect x="188" y="356" width="228" height="42" rx="21" class="pill"/>
+  <text x="302.0" y="383" text-anchor="middle" class="pill-text">Firestore &amp; BigQuery</text>
+  <rect x="428" y="356" width="180" height="42" rx="21" class="pill"/>
+  <text x="518.0" y="383" text-anchor="middle" class="pill-text">FastAPI · Flask</text>
+  <rect x="620" y="356" width="152" height="42" rx="21" class="pill"/>
+  <text x="696.0" y="383" text-anchor="middle" class="pill-text">Python 3.11+</text>
+
+  <!-- Footer -->
+  <text x="92" y="522" class="tagline" style="font-size:18px">pip install altissimo-firedantic-extras  ·  Count &amp; prefix queries</text>
+  <text x="92" y="552" class="footer" style="font-size:16px">github.com/altissimo-hq/firedantic-extras  ·  BSD-3-Clause</text>
+
+  <!-- Right Emblem (firestore) -->
+  <g transform="translate(880, 148)">
+    <circle cx="150" cy="160" r="148" fill="none" stroke="#f59e0b" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="150" cy="160" r="118" fill="none" stroke="#fcd34d" stroke-opacity="0.24" stroke-width="1.5"/>
+    <circle cx="28" cy="90" r="7.5" fill="#fbbf24"/>
+    <circle cx="272" cy="90" r="7.5" fill="#60a5fa"/>
+    <circle cx="272" cy="230" r="7.5" fill="#fb923c"/>
+    <circle cx="28" cy="230" r="7.5" fill="#fbbf24"/>
+    <polygon points="150,192 232,226 150,262 68,226" fill="url(#emblem-fill)" stroke="url(#emblem-stroke)" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="150,136 232,170 150,206 68,170" fill="#78350f" stroke="url(#emblem-stroke)" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="150,76 232,112 150,148 68,112" fill="#d97706" stroke="#fef3c7" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="120" y1="112" x2="180" y2="112" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="132" y1="125" x2="168" y2="125" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
