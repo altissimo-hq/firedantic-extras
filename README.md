@@ -100,19 +100,21 @@ Key design decisions:
 from firedantic import Model
 from firedantic_extras import cursor_paginate
 
+
 class Product(Model):
     __collection__ = "products"
     name: str
     price: float
     category: str
 
+
 # --- Page 1 (forward, no cursor) ---
 page = cursor_paginate(Product, limit=20, order_by="name")
 for p in page.items:
     print(p.name)
 
-print(page.has_next)    # True  — more items exist
-print(page.has_prev)    # False — we're on the first page
+print(page.has_next)  # True  — more items exist
+print(page.has_prev)  # False — we're on the first page
 
 # --- Page 2 (next) ---
 page2 = cursor_paginate(
@@ -261,8 +263,7 @@ def cursor_paginate(
     include_total: bool = False,
     exclude_null_sort_field: bool = False,
     fallback_order_by: str | Sequence[str | tuple[str, str]] | None = None,
-) -> CursorPage[BareModel]:
-    ...
+) -> CursorPage[BareModel]: ...
 ```
 
 | Parameter                  | Default  | Description                                                                                     |
@@ -279,13 +280,13 @@ def cursor_paginate(
 
 ```python
 class CursorPage(BaseModel, Generic[T]):
-    items: list[T]            # hydrated model instances for this page
-    has_next: bool            # True if a next page exists (going forward)
-    has_prev: bool            # True if a previous page exists (going backward)
-    next_cursor: str | None   # pass as cursor + direction="next" to advance
-    prev_cursor: str | None   # pass as cursor + direction="prev" to go back
-    total: int | None         # total doc count, only set when include_total=True
-    used_fallback: bool       # True if this page was fetched with fallback_order_by
+    items: list[T]  # hydrated model instances for this page
+    has_next: bool  # True if a next page exists (going forward)
+    has_prev: bool  # True if a previous page exists (going backward)
+    next_cursor: str | None  # pass as cursor + direction="next" to advance
+    prev_cursor: str | None  # pass as cursor + direction="prev" to go back
+    total: int | None  # total doc count, only set when include_total=True
+    used_fallback: bool  # True if this page was fetched with fallback_order_by
 ```
 
 ---
@@ -316,8 +317,7 @@ def count_model(
     model_class: type[BareModel],
     *,
     filter_: FilterDict | None = None,
-) -> int:
-    ...
+) -> int: ...
 ```
 
 ### `build_prefix_filters` — Prefix-Range Search
@@ -345,8 +345,7 @@ the Basic Multilingual Plane), so any string that starts with the prefix sorts
 before it.
 
 ```python
-def build_prefix_filters(field: str, prefix: str) -> FilterDict:
-    ...
+def build_prefix_filters(field: str, prefix: str) -> FilterDict: ...
 ```
 
 ---
@@ -366,11 +365,13 @@ from firedantic_extras.fastapi.pagination import PaginationParams
 
 app = FastAPI()
 
+
 class Product(Model):
     __collection__ = "products"
     name: str
     price: float
     category: str
+
 
 @app.get("/products")
 def list_products(
@@ -396,11 +397,13 @@ it in a threadpool. For an `async def` route, use an `AsyncModel` and
 from firedantic import AsyncModel
 from firedantic_extras.fastapi.pagination import PaginationParams, async_cursor_paginate
 
+
 class Product(AsyncModel):
     __collection__ = "products"
     name: str
     price: float
     category: str
+
 
 @app.get("/products")
 async def list_products(pagination: PaginationParams = Depends()) -> CursorPage[Product]:
@@ -462,11 +465,13 @@ from firedantic_extras.flask.pagination import FlaskPaginationParams, paginate_m
 
 blueprint = Blueprint("products", __name__)
 
+
 class Product(Model):
     __collection__ = "products"
     name: str
     price: float
     category: str
+
 
 @blueprint.route("/products")
 def list_products():
@@ -624,15 +629,17 @@ they do for a single `save()`.
 from firedantic import Model
 from firedantic_extras import CollectionSync
 
+
 class User(Model):
     __collection__ = "users"
     name: str
     email: str
     active: bool = True
 
+
 desired = [
     User(id="u1", name="Alice", email="alice@example.com"),
-    User(id="u2", name="Bob",   email="bob@example.com"),
+    User(id="u2", name="Bob", email="bob@example.com"),
     User(id="u3", name="Carol", email="carol@example.com"),
 ]
 
@@ -647,7 +654,11 @@ result = CollectionSync.sync(User, desired, delete_items=True)
 
 # Dry run with field-level diff output — preview changes without writing.
 result = CollectionSync.sync(
-    User, desired, delete_items=True, diff=True, dry_run=True,
+    User,
+    desired,
+    delete_items=True,
+    diff=True,
+    dry_run=True,
 )
 print(result.summary())
 # SyncResult(adds=0, updates=1, deletes=2, skips=0, DRY RUN)
@@ -680,7 +691,7 @@ Name those fields in `preserve_fields`:
 ```python
 result = CollectionSync.sync(
     Order,
-    orders_from_api,                 # email_sent_at is None on all of these
+    orders_from_api,  # email_sent_at is None on all of these
     delete_items=True,
     preserve_fields=["email_sent_at", "email_skipped_reason"],
 )
@@ -771,8 +782,8 @@ class SyncResult:
     updates: int = 0
     deletes: int = 0
     skips: int = 0
-    diffs: dict[str, DocumentDiff]   # populated when diff=True
-    errors: list[SyncError]          # populated when on_error != "raise"
+    diffs: dict[str, DocumentDiff]  # populated when diff=True
+    errors: list[SyncError]  # populated when on_error != "raise"
     dry_run: bool = False
     skipped_duplicate_keys: list[str]  # populated when on_duplicate_keys="skip"
 
@@ -793,20 +804,25 @@ class SyncResult:
 @dataclass
 class FieldDiff:
     """A single field-level change."""
+
     field: str
-    before: Any   # value in Firestore (_MISSING if absent)
-    after: Any    # value in desired model (_MISSING if absent)
+    before: Any  # value in Firestore (_MISSING if absent)
+    after: Any  # value in desired model (_MISSING if absent)
+
 
 @dataclass
 class DocumentDiff:
     """All field-level changes for one document."""
+
     doc_id: str
     sync_key_value: str
     changes: list[FieldDiff]
 
+
 @dataclass
 class SyncError:
     """An error for one document (when on_error != 'raise')."""
+
     sync_key_value: str
     error: Exception
 ```
@@ -849,14 +865,16 @@ Pydantic fields are required or optional, and `REPEATED` mode for list fields.
 ```python
 from firedantic_extras.bigquery import model_to_bq_schema, schema_to_dict
 
+
 class Sample(Model):
     __collection__ = "samples"
-    sample_id: str          # required → REQUIRED
+    sample_id: str  # required → REQUIRED
     barcode: str
     collected_at: datetime
-    results: dict[str, float]   # dict → JSON
-    tags: list[str]             # list[str] → REPEATED STRING
-    notes: str | None = None    # optional → NULLABLE
+    results: dict[str, float]  # dict → JSON
+    tags: list[str]  # list[str] → REPEATED STRING
+    notes: str | None = None  # optional → NULLABLE
+
 
 schema = model_to_bq_schema(Sample)
 # [
@@ -992,10 +1010,11 @@ from firedantic_extras.bigquery.schema import model_to_bq_schema, compare_schema
 
 # Map (dataset, table) to (ModelClass, fields_to_keep_as_json)
 MODEL_MAP = {
-    ("analytics", "orders"):   (Order,   {"line_items", "shipping_address"}),
+    ("analytics", "orders"): (Order, {"line_items", "shipping_address"}),
     ("analytics", "products"): (Product, {"metadata", "tags"}),
     # tables without a model fall back to BQ autodetect (old behavior)
 }
+
 
 def create_schema(dataset_name, table_name):
     entry = MODEL_MAP.get((dataset_name, table_name))
@@ -1003,6 +1022,7 @@ def create_schema(dataset_name, table_name):
         return None
     model_class, json_fields = entry
     return model_to_bq_schema(model_class, json_fields=json_fields)
+
 
 # Verify new schema matches existing table before switching over:
 existing = client.get_table("analytics.orders").schema
