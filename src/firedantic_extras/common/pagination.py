@@ -9,6 +9,7 @@ of lines.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, Generic, Literal, Protocol, TypeVar, cast
 
@@ -34,7 +35,7 @@ T = TypeVar("T", bound=_Paged)
 ASCENDING: Final = "ASCENDING"
 DESCENDING: Final = "DESCENDING"
 
-OrderByInput = str | list[str | tuple[str, str]]
+OrderByInput = str | Sequence[str | tuple[str, str]]
 """
 Flexible order_by input:
 - ``"field"``                       → sort field ASC
