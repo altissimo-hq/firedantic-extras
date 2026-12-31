@@ -41,6 +41,7 @@ from firedantic_extras.cursor_pagination import ASCENDING, DESCENDING, CursorPag
 if TYPE_CHECKING:
     from firedantic import BareModel
 
+    from firedantic_extras.cursor_pagination import OrderByInput
     from firedantic_extras.query import FilterDict
 
 __all__ = [
@@ -175,10 +176,10 @@ def paginate_model(
     params: FlaskPaginationParams,
     *,
     filter_: FilterDict | None = None,
-    order_by: str | list[str | tuple[str, str]] | None = None,
+    order_by: OrderByInput | None = None,
     include_total: bool = True,
     exclude_null_sort_field: bool = False,
-    fallback_order_by: str | list[str | tuple[str, str]] | None = None,
+    fallback_order_by: OrderByInput | None = None,
 ) -> PaginatedContext:
     """Run :func:`cursor_paginate` and return a :class:`PaginatedContext`.
 
