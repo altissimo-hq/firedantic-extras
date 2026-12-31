@@ -43,7 +43,7 @@ def field_by_name(schema: list[SchemaField], name: str) -> SchemaField:
 # ---------------------------------------------------------------------------
 
 
-class Color(str, enum.Enum):
+class Color(enum.StrEnum):
     RED = "red"
     GREEN = "green"
     BLUE = "blue"

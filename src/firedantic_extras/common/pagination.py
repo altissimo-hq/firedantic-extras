@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Final, Generic, Literal, Protocol, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Final, Generic, Literal, Protocol, TypeVar
 
 # (Final literals keep ASCENDING / DESCENDING assignable to firedantic's
 # OrderDirection.)
@@ -89,9 +89,12 @@ def _normalize_order_by(order_by: OrderByInput | None) -> OrderByPairs:
             result.append((item, ASCENDING))
         else:
             field, direction = item
-            if direction not in (ASCENDING, DESCENDING):
+            if direction == ASCENDING:
+                result.append((field, ASCENDING))
+            elif direction == DESCENDING:
+                result.append((field, DESCENDING))
+            else:
                 raise ValueError(f"Invalid sort direction {direction!r}. Use {ASCENDING!r} or {DESCENDING!r}.")
-            result.append((field, cast("OrderDirection", direction)))
     return result
 
 
