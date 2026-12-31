@@ -382,7 +382,7 @@ class TestBuildSyncPlan:
     def test_no_false_positive_when_only_doc_id_differs(self):
         """Stripping the doc_id_field before comparison must prevent a
         false-positive update when the raw dict includes the ID and the
-        model also serialises it."""
+        model also serializes it."""
         user = _user("u1", "Alice", "a@e.com")
         desired = {"u1": user}
         existing_models = {"u1": user}

@@ -2,6 +2,6 @@
 
 Keep everything here as thin as possible: validation, planning and result
 assembly belong in ``firedantic_extras.common`` so that only the Firestore
-calls themselves differ between the two flavours.  Run ``unasync.py`` (or the
+calls themselves differ between the two flavors.  Run ``unasync.py`` (or the
 pre-commit hook) after editing anything in this package.
 """

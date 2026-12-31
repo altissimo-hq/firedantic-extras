@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Generate the sync flavour of firedantic-extras from the async sources.
+"""Generate the sync flavor of firedantic-extras from the async sources.
 
 The async code is the source of truth:
 

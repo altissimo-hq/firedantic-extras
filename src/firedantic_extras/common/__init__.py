@@ -1,4 +1,4 @@
-"""Pure, I/O-free logic shared by the async and sync flavours of the library.
+"""Pure, I/O-free logic shared by the async and sync flavors of the library.
 
 Nothing in this package touches Firestore.  The I/O layers live in
 ``firedantic_extras._async`` (hand-written) and ``firedantic_extras._sync``

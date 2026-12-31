@@ -1,6 +1,6 @@
 """Firedantic Extras: add-on utilities for Firedantic.
 
-Every Firestore-touching helper comes in two flavours: the plain name works
+Every Firestore-touching helper comes in two flavors: the plain name works
 with ``firedantic.Model`` (sync) and the ``async_`` / ``Async`` name with
 ``firedantic.AsyncModel``.
 """
