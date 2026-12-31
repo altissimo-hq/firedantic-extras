@@ -2,8 +2,10 @@
 
 Add-on utilities for [Firedantic](https://github.com/altissimo-hq/firedantic) — the async-native Pydantic + Firestore ODM.
 
-[![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org)
+[![CI](https://img.shields.io/github/actions/workflow/status/altissimo-hq/firedantic-extras/ci.yml?branch=main&label=CI)](https://github.com/altissimo-hq/firedantic-extras/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/altissimo-firedantic-extras)](https://pypi.org/project/altissimo-firedantic-extras/)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/altissimo-firedantic-extras)](https://pypi.org/project/altissimo-firedantic-extras/)
+[![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://github.com/altissimo-hq/firedantic-extras/blob/main/LICENSE)
 
 ## Overview
 
@@ -40,6 +42,31 @@ module never touch Firestore and are shared. The Flask adapter is sync-only
 
 Don't call a sync helper from inside a running event loop (an `async def`
 FastAPI route, for example): it blocks the loop. Use the async flavour there.
+
+## Installation
+
+Published on PyPI as `altissimo-firedantic-extras`; the import name is
+`firedantic_extras`. It depends on
+[`altissimo-firedantic`](https://pypi.org/project/altissimo-firedantic/), the
+Altissimo fork of firedantic (imported as `firedantic`). Don't install it
+alongside upstream `firedantic` — both provide the `firedantic` package.
+
+```bash
+# Core (cursor_pagination, query, update_collection)
+pip install altissimo-firedantic-extras
+
+# With FastAPI pagination support
+pip install altissimo-firedantic-extras[fastapi]
+
+# With Flask pagination support
+pip install altissimo-firedantic-extras[flask]
+
+# With BigQuery schema generation
+pip install altissimo-firedantic-extras[bigquery]
+
+# Everything
+pip install altissimo-firedantic-extras[all]
+```
 
 ---
 
@@ -227,13 +254,13 @@ def cursor_paginate(
     model_class: type[BareModel],
     *,
     limit: int,
-    order_by: str | list[str | tuple[str, str]] | None = None,
+    order_by: str | Sequence[str | tuple[str, str]] | None = None,
     cursor: str | None = None,
     direction: Literal["next", "prev"] = "next",
     filter_: FilterDict | None = None,
     include_total: bool = False,
     exclude_null_sort_field: bool = False,
-    fallback_order_by: str | list[str | tuple[str, str]] | None = None,
+    fallback_order_by: str | Sequence[str | tuple[str, str]] | None = None,
 ) -> CursorPage[BareModel]:
     ...
 ```
@@ -242,7 +269,7 @@ def cursor_paginate(
 | --------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
 | `model_class`               | _(req.)_ | The Firedantic model class to query                                                             |
 | `limit`                     | _(req.)_ | Number of items per page (≥ 1)                                                                  |
-| `order_by`                  | `None`   | Field name, or list of `(field, direction)` tuples. A `__name__` tiebreaker is always appended. |
+| `order_by`                  | `None`   | Field name, or sequence of `(field, direction)` tuples. A `__name__` tiebreaker is always appended. |
 | `cursor`                    | `None`   | Document ID from a previous page's `next_cursor` or `prev_cursor`                               |
 | `direction`                 | `"next"` | `"next"` to go forward, `"prev"` to go backward                                                 |
 | `filter_`                   | `None`   | Equality / comparison filters in Firedantic's `find()` format                                   |
@@ -251,9 +278,8 @@ def cursor_paginate(
 | `fallback_order_by`         | `None`   | Sort spec to retry with on `FailedPrecondition` (missing composite index)                       |
 
 ```python
-@dataclass
-class CursorPage(Generic[ModelT]):
-    items: list[ModelT]       # hydrated model instances for this page
+class CursorPage(BaseModel, Generic[T]):
+    items: list[T]            # hydrated model instances for this page
     has_next: bool            # True if a next page exists (going forward)
     has_prev: bool            # True if a previous page exists (going backward)
     next_cursor: str | None   # pass as cursor + direction="next" to advance
@@ -404,7 +430,8 @@ GET /products?limit=20&cursor=<prev_cursor>&direction=prev
   "has_prev": false,
   "next_cursor": "abc123",
   "prev_cursor": null,
-  "total": null
+  "total": null,
+  "used_fallback": false
 }
 ```
 
@@ -562,31 +589,6 @@ Then in any template:
 
 These macros are intentionally minimal — copy and adapt them for custom
 styling or a different CSS framework.
-
-## Installation
-
-Published on PyPI as `altissimo-firedantic-extras`; the import name is
-`firedantic_extras`. It depends on
-[`altissimo-firedantic`](https://pypi.org/project/altissimo-firedantic/), the
-Altissimo fork of firedantic (imported as `firedantic`). Don't install it
-alongside upstream `firedantic` — both provide the `firedantic` package.
-
-```bash
-# Core (includes update_collection)
-pip install altissimo-firedantic-extras
-
-# With FastAPI pagination support
-pip install altissimo-firedantic-extras[fastapi]
-
-# With Flask pagination support
-pip install altissimo-firedantic-extras[flask]
-
-# With BigQuery schema generation
-pip install altissimo-firedantic-extras[bigquery]
-
-# Everything
-pip install altissimo-firedantic-extras[all]
-```
 
 ---
 
@@ -915,9 +917,9 @@ JSON, use `json_fields` to keep specific fields as `JSON NULLABLE` regardless
 of what the model says:
 
 ```python
-# populations: list[Population] would normally → REPEATED RECORD
-# but our existing BQ table has it as JSON — keep it for now
-schema = model_to_bq_schema(Kit, json_fields={"populations", "acquired_from"})
+# line_items: list[LineItem] would normally → REPEATED RECORD
+# but an existing BQ table has it as JSON — keep it for now
+schema = model_to_bq_schema(Order, json_fields={"line_items", "shipping_address"})
 ```
 
 This lets you migrate one table at a time without breaking existing queries.
@@ -983,16 +985,16 @@ def compare_schemas(
     """
 ```
 
-### Migration Example for `json2bq`
+### Incremental Migration Example
 
 ```python
 from firedantic_extras.bigquery.schema import model_to_bq_schema, compare_schemas
 
 # Map (dataset, table) to (ModelClass, fields_to_keep_as_json)
 MODEL_MAP = {
-    ("darwinsark", "kits"):    (Kit,    {"populations", "acquired_from"}),
-    ("darwinsark", "animals"): (Animal, {"consent", "breeds"}),
-    # tables without a model fall back to BQ autodetect (old behaviour)
+    ("analytics", "orders"):   (Order,   {"line_items", "shipping_address"}),
+    ("analytics", "products"): (Product, {"metadata", "tags"}),
+    # tables without a model fall back to BQ autodetect (old behavior)
 }
 
 def create_schema(dataset_name, table_name):
@@ -1003,8 +1005,8 @@ def create_schema(dataset_name, table_name):
     return model_to_bq_schema(model_class, json_fields=json_fields)
 
 # Verify new schema matches existing table before switching over:
-existing = client.get_table("darwinsark.kits").schema
-generated = create_schema("darwinsark", "kits")
+existing = client.get_table("analytics.orders").schema
+generated = create_schema("analytics", "orders")
 diff = compare_schemas(existing, generated)
 if not diff.is_equal:
     print("Fields only in live table:", diff.only_in_a)
@@ -1025,7 +1027,8 @@ poetry install --with dev --all-extras
 # Run unit tests (default — no emulator needed)
 poetry run pytest
 
-# Lint and format
+# Type-check, lint, and format
+poetry run mypy src
 poetry run ruff check --fix .
 poetry run ruff format .
 
@@ -1085,4 +1088,4 @@ fast, emulator-free unit tests.
 
 ## License
 
-BSD 3-Clause. See [LICENSE](LICENSE) for details.
+BSD 3-Clause. See [LICENSE](https://github.com/altissimo-hq/firedantic-extras/blob/main/LICENSE) for details.
