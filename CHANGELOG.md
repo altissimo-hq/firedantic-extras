@@ -56,9 +56,9 @@ Requires altissimo-firedantic 0.22.3 or later.
 
 ### Changed
 
-- Package metadata moved to the standard PEP 621 `[project]` table. The licence
+- Package metadata moved to the standard PEP 621 `[project]` table. The license
   is declared as an SPDX expression (PEP 639), so the wheel carries
-  `License-Expression: BSD-3-Clause` and no longer the redundant licence
+  `License-Expression: BSD-3-Clause` and no longer the redundant license
   classifier; building now needs poetry-core 2.2 or later. Added a `Changelog`
   project URL. (#28)
 
@@ -104,12 +104,12 @@ later, installed from GitHub (the fork is not on PyPI).
 
 ### Added
 
-- Async support. Every Firestore-touching helper now has an async flavour for
+- Async support. Every Firestore-touching helper now has an async flavor for
   `firedantic.AsyncModel`: `async_cursor_paginate()`, `async_count_model()` and
   `AsyncCollectionSync`, exported from the top-level package and their modules;
   `firedantic_extras.fastapi.pagination` re-exports `async_cursor_paginate` for
   `async def` routes. The async code is the hand-written source and the sync
-  flavour is generated from it by `unasync.py` (a pre-commit hook), the same way
+  flavor is generated from it by `unasync.py` (a pre-commit hook), the same way
   firedantic does it. (#17)
 - `$or` / `$and` filters (`firedantic.operators.OR` / `AND`) in
   `cursor_paginate()`, `count_model()` and therefore the Flask and FastAPI

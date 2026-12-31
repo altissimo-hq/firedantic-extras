@@ -142,7 +142,7 @@ def _is_union(annotation: Any) -> bool:
 def _unwrap_optional(annotation: Any) -> tuple[Any, bool]:
     """Unwrap ``Optional[T]`` / ``T | None`` → ``(T, True)``.
 
-    Returns ``(annotation, False)`` if the type is not Optional-flavoured.
+    Returns ``(annotation, False)`` if the type is not Optional-flavored.
     If the union has multiple non-None members (rare), returns ``(Any, True)``.
     """
     if _is_union(annotation):
@@ -462,7 +462,7 @@ def model_to_bq_schema(
             BQ tables store nested objects or arrays as JSON columns.
         exclude_fields: Field names to omit from the generated schema entirely.
         extra_fields: Additional ``SchemaField`` objects to append at the end
-            (e.g., load-time metadata columns not modelled in Pydantic).
+            (e.g., load-time metadata columns not modeled in Pydantic).
 
     Returns:
         A list of ``google.cloud.bigquery.SchemaField`` objects ready to pass
@@ -509,7 +509,7 @@ def models_to_bq_schemas(
 
 
 def schema_to_dict(schema: list[SchemaField]) -> list[dict[str, Any]]:
-    """Serialise a schema to a JSON-serialisable list of dicts.
+    """Serialize a schema to a JSON-serializable list of dicts.
 
     The output format matches the BigQuery REST API representation and can
     be round-tripped via ``google.cloud.bigquery.Client.schema_from_json()``.
@@ -518,7 +518,7 @@ def schema_to_dict(schema: list[SchemaField]) -> list[dict[str, Any]]:
         schema: List of ``SchemaField`` objects.
 
     Returns:
-        A JSON-serialisable ``list[dict]``.
+        A JSON-serializable ``list[dict]``.
     """
     return [f.to_api_repr() for f in schema]
 

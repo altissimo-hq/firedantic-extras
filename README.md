@@ -24,10 +24,10 @@ problem that arises when using Firedantic in production:
 
 ### Sync and async
 
-Every helper that talks to Firestore comes in two flavours. The plain name
+Every helper that talks to Firestore comes in two flavors. The plain name
 works with `firedantic.Model` (sync); the `async_` / `Async` name works with
 `firedantic.AsyncModel` and must be awaited. Options, return types and
-behaviour are identical.
+behavior are identical.
 
 | Sync (`firedantic.Model`)  | Async (`firedantic.AsyncModel`)    |
 | -------------------------- | ---------------------------------- |
@@ -41,7 +41,7 @@ module never touch Firestore and are shared. The Flask adapter is sync-only
 [the FastAPI section](#fastapipagination--fastapi-adapter).
 
 Don't call a sync helper from inside a running event loop (an `async def`
-FastAPI route, for example): it blocks the loop. Use the async flavour there.
+FastAPI route, for example): it blocks the loop. Use the async flavor there.
 
 ## Installation
 
@@ -961,7 +961,7 @@ def models_to_bq_schemas(
 
 
 def schema_to_dict(schema: list[SchemaField]) -> list[dict]:
-    """Serialise a schema to a JSON-serialisable list of dicts.
+    """Serialize a schema to a JSON-serializable list of dicts.
 
     Output matches the BigQuery REST API representation and can be stored
     in a JSON file or round-tripped via Client.schema_from_json().
@@ -1038,7 +1038,7 @@ poetry run pre-commit run --all-files
 
 ### Generated Sync Code (`unasync.py`)
 
-The async code is the source of truth; the sync flavour is generated from it,
+The async code is the source of truth; the sync flavor is generated from it,
 the same way Firedantic itself does it:
 
 | Hand-written (edit these)                | Generated (never edit)          |
@@ -1058,7 +1058,7 @@ poetry run python unasync.py   # regenerate by hand
 
 Keep the `_async` modules thin: anything that doesn't need a Firestore
 round-trip (validation, planning, diffing, result assembly) belongs in
-`src/firedantic_extras/common/`, which both flavours import. That keeps the
+`src/firedantic_extras/common/`, which both flavors import. That keeps the
 generated code small and the substitution table short. The top-level modules
 (`cursor_pagination.py`, `query.py`, `update_collection.py`) are facades that
 re-export the public API from `common/`, `_async/` and `_sync/`.

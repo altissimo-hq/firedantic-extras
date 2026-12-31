@@ -43,7 +43,7 @@ def field_by_name(schema: list[SchemaField], name: str) -> SchemaField:
 # ---------------------------------------------------------------------------
 
 
-class Colour(str, enum.Enum):
+class Color(str, enum.Enum):
     RED = "red"
     GREEN = "green"
     BLUE = "blue"
@@ -128,8 +128,8 @@ class DictModel(BaseModel):
 
 
 class EnumAndLiteralModel(BaseModel):
-    colour: Colour
-    optional_colour: Colour | None = None
+    color: Color
+    optional_color: Color | None = None
 
 
 class FiredanticLikeModel(BaseModel):
@@ -365,13 +365,13 @@ class TestDictFields:
 class TestEnumFields:
     def test_enum_is_string(self) -> None:
         schema = model_to_bq_schema(EnumAndLiteralModel)
-        f = field_by_name(schema, "colour")
+        f = field_by_name(schema, "color")
         assert f.field_type == "STRING"
         assert f.mode == "REQUIRED"
 
     def test_optional_enum_is_nullable_string(self) -> None:
         schema = model_to_bq_schema(EnumAndLiteralModel)
-        f = field_by_name(schema, "optional_colour")
+        f = field_by_name(schema, "optional_color")
         assert f.field_type == "STRING"
         assert f.mode == "NULLABLE"
 
@@ -627,7 +627,7 @@ class Line(BaseModel):
 class StoredFormsModel(BaseModel):
     """One field per interesting type; values below are stored by firedantic."""
 
-    colour: Colour
+    color: Color
     priority: Priority
     weight: Weight
     flag: Flag
@@ -656,7 +656,7 @@ class StoredFormsModel(BaseModel):
 
 def _stored_forms_instance() -> StoredFormsModel:
     return StoredFormsModel(
-        colour=Colour.RED,
+        color=Color.RED,
         priority=Priority.HIGH,
         weight=Weight.LIGHT,
         flag=Flag.ON,
@@ -736,7 +736,7 @@ class TestStoredForms:
     @pytest.mark.parametrize(
         ("name", "bq_type", "mode"),
         [
-            ("colour", "STRING", "REQUIRED"),
+            ("color", "STRING", "REQUIRED"),
             ("priority", "INTEGER", "REQUIRED"),
             ("weight", "FLOAT", "REQUIRED"),
             ("flag", "BOOLEAN", "REQUIRED"),

@@ -3,7 +3,7 @@
 Everything here is a pure function of its inputs.  The I/O layers
 (``firedantic_extras._async.cursor_pagination`` and its generated sync twin)
 call :func:`_plan_page` before hitting Firestore and :func:`_assemble_page`
-afterwards, so the code that actually differs between flavours is a handful
+afterwards, so the code that actually differs between flavors is a handful
 of lines.
 """
 
@@ -77,7 +77,7 @@ class CursorPage(BaseModel, Generic[T]):
     used_fallback: bool = False
 
 
-def _normalise_order_by(order_by: OrderByInput | None) -> OrderByPairs:
+def _normalize_order_by(order_by: OrderByInput | None) -> OrderByPairs:
     """Convert the flexible OrderByInput into a list of (field, direction) pairs."""
     if order_by is None:
         return []
@@ -130,7 +130,7 @@ def _plan_page(
     exclude_null_sort_field: bool,
 ) -> _PagePlan:
     """Validate the pagination arguments and work out the query shape."""
-    order_by_pairs = _normalise_order_by(order_by)
+    order_by_pairs = _normalize_order_by(order_by)
 
     if exclude_null_sort_field:
         if not order_by_pairs:

@@ -66,7 +66,7 @@ class FlaskPaginationParams:
         direction:  ``"next"`` (default) moves forward; ``"prev"`` moves
                     backward.
         limit:      Items per page. A query value of ``0`` or less means
-                    "All" and is normalised to :data:`MAX_LIMIT`.
+                    "All" and is normalized to :data:`MAX_LIMIT`.
         order_by:   Field name currently sorted on.
         order_dir:  ``"ASCENDING"`` or ``"DESCENDING"``.
     """
