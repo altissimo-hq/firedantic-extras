@@ -1,14 +1,16 @@
 [project]
 name = "altissimo-firedantic-extras"
 version = "0.5.0"
-description = "Add-on utilities for Firedantic: collection sync, FastAPI pagination, BigQuery schema generation"
+description = "Add-on utilities for Firedantic: collection sync, cursor pagination (FastAPI & Flask), query helpers, and BigQuery schema generation"
 authors = [{ name = "Lukas Karlsson", email = "karlsson@altissimo.io" }]
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
+keywords = ["firedantic", "firestore", "pydantic", "google-cloud", "bigquery", "fastapi", "flask"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
+    "Framework :: Pydantic :: 2",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -17,6 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Database",
     "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 dependencies = [
     # The Altissimo fork of firedantic, published as altissimo-firedantic
