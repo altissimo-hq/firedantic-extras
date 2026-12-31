@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-31
+
+### Fixed
+
+- Widened `OrderByInput` from `list[str | tuple[str, str]]` to
+  `Sequence[str | tuple[str, str]]` (and reused it in
+  `flask.pagination.paginate_model`), fixing type-checker invariance errors
+  when passing `list[tuple[str, str]]` under `mypy >= 1.20`. (#51)
+
+### Changed
+
+- Updated package metadata (description, keywords, `Development Status :: 4 - Beta`,
+  `Framework :: Pydantic :: 2`, and `Typing :: Typed` classifiers) and cleaned
+  up README layout, badges, links, and examples for PyPI. (#52, #54)
+- Standardized on American English spelling across documentation, docstrings,
+  and tests, added `CONTRIBUTING.md`, and enabled `mypy` in CI. (#51, #53, #54)
+
 ## [0.5.0] - 2026-10-26
 
 ### Changed
@@ -171,7 +188,8 @@ later, installed from GitHub (the fork is not on PyPI).
 
 No changelog was kept; see the git history.
 
-[Unreleased]: https://github.com/altissimo-hq/firedantic-extras/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/altissimo-hq/firedantic-extras/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/altissimo-hq/firedantic-extras/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/altissimo-hq/firedantic-extras/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/altissimo-hq/firedantic-extras/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/altissimo-hq/firedantic-extras/compare/v0.3.0...v0.3.1

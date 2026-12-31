@@ -1,6 +1,6 @@
 [project]
 name = "altissimo-firedantic-extras"
-version = "0.5.0"
+version = "0.5.1"
 description = "Add-on utilities for Firedantic: collection sync, cursor pagination (FastAPI & Flask), query helpers, and BigQuery schema generation"
 authors = [{ name = "Lukas Karlsson", email = "karlsson@altissimo.io" }]
 license = "BSD-3-Clause"
