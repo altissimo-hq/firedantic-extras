@@ -2,14 +2,14 @@
 
 [[package]]
 name = "altissimo-firedantic"
-version = "0.23.0"
+version = "0.23.1"
 description = "Pydantic base models for Firestore. Maintained fork of ioxiocom/firedantic."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "altissimo_firedantic-0.23.0-py3-none-any.whl", hash = "sha256:deaa936bc2f5bc397faa22ad05008dd965cf679f9b55494b696f773201b170ed"},
-    {file = "altissimo_firedantic-0.23.0.tar.gz", hash = "sha256:38bf61aa3815dd27c21332a555c5f036a5b9eafde25ea542bb50fda7c22ae308"},
+    {file = "altissimo_firedantic-0.23.1-py3-none-any.whl", hash = "sha256:187d28cc7d7ff42e2b1dbf4ec1ac047618ff24d2ab43a62845d0dc1773eda67d"},
+    {file = "altissimo_firedantic-0.23.1.tar.gz", hash = "sha256:732d28b77db2ebb54ed03a4875296db04ba26277c210a4e5f26a5bcf815a6b2b"},
 ]
 
 [package.dependencies]
@@ -661,15 +661,15 @@ idna = ">=2.0.0"
 
 [[package]]
 name = "fastapi"
-version = "0.170.3"
+version = "0.170.10"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
 markers = "extra == \"fastapi\" or extra == \"all\""
 files = [
-    {file = "fastapi-0.170.3-py3-none-any.whl", hash = "sha256:1bc7bfcd9fdc0eea8817a9e97b1eb4dddbe0fa0fd1518e6635eb38e2412655f9"},
-    {file = "fastapi-0.170.3.tar.gz", hash = "sha256:cf1487c3dd14e500d41cf15b3ffe0f926f31a167954941ebd3f4406f2a5c22c0"},
+    {file = "fastapi-0.170.10-py3-none-any.whl", hash = "sha256:540e7531caed306c8771d81e4c39a066b6be36acfaf2ccfdc9aa5bc69e42f30c"},
+    {file = "fastapi-0.170.10.tar.gz", hash = "sha256:eb0d3968a3666e4116bc833eecbec9c677578772282837747a0558f134e54f7b"},
 ]
 
 [package.dependencies]
